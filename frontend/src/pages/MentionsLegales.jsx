@@ -17,9 +17,6 @@ function MentionsLegales() {
         Directeur de la publication : la direction de l'hôtel (fictive)
       </p>
 
-      <h2>Hébergeur</h2>
-      <p>À compléter après la mise en ligne du site.</p>
-
       <h2>Propriété intellectuelle</h2>
       <p>
         Les textes et les illustrations du site sont des créations fictives, utilisées
