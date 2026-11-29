@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 
 function Entete({ utilisateur, onDeconnexion }) {
-  const [menuOuvert, setMenuOuvert] = useState(false)
+  const { key } = useLocation()
+  const [cleOuverture, setCleOuverture] = useState(null)
+  const menuOuvert = cleOuverture === key
 
   return (
     <header>
@@ -16,14 +18,14 @@ function Entete({ utilisateur, onDeconnexion }) {
         aria-label="Menu"
         aria-expanded={menuOuvert}
         aria-controls="menu-principal"
-        onClick={() => setMenuOuvert(!menuOuvert)}
+        onClick={() => setCleOuverture(menuOuvert ? null : key)}
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav id="menu-principal" className={menuOuvert ? 'ouvert' : ''} onClick={() => setMenuOuvert(false)}>
+      <nav id="menu-principal" className={menuOuvert ? 'ouvert' : ''} onClick={() => setCleOuverture(null)}>
         <NavLink to="/">Accueil</NavLink>
         <NavLink to="/chambres">Chambres</NavLink>
         {utilisateur && <NavLink to="/mes-reservations">Mes réservations</NavLink>}
