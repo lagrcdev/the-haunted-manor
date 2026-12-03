@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { envoyer } from '../api.js'
+import { formatDate, formatPrix } from '../format.js'
 
 function ChambreDetail({ utilisateur }) {
   const { id } = useParams()
@@ -67,7 +68,7 @@ function ChambreDetail({ utilisateur }) {
         <p>2 personnes</p>
         <div className="infos-bas">
           <p>Niveau de frayeur : {chambre.niveau_frayeur} / 5</p>
-          <p>{chambre.prix_nuit} € la nuit</p>
+          <p>{formatPrix(chambre.prix_nuit)} la nuit</p>
         </div>
       </div>
 
@@ -75,8 +76,8 @@ function ChambreDetail({ utilisateur }) {
         <div className="confirmation" role="status">
           <h2>Réservation confirmée</h2>
           <p>
-            Du {arrivee} au {depart} : {confirmation.nuits} nuit(s),
-            total {confirmation.prix_total} €.
+            Du {formatDate(arrivee)} au {formatDate(depart)} : {confirmation.nuits} nuit(s),
+            total {formatPrix(confirmation.prix_total)}.
           </p>
         </div>
       ) : utilisateur ? (

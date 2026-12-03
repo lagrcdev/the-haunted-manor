@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { envoyer, envoyerFichier } from '../api.js'
+import { formatPrix } from '../format.js'
 
 function AdminChambres({ utilisateur }) {
   const [chambres, setChambres] = useState([])
@@ -188,7 +189,7 @@ function AdminChambres({ utilisateur }) {
           )}
           <p>Fantôme : {chambre.fantome}</p>
           <p>Niveau de frayeur : {chambre.niveau_frayeur} / 5</p>
-          <p>{chambre.prix_nuit} € la nuit</p>
+          <p>{formatPrix(chambre.prix_nuit)} la nuit</p>
           <button type="button" onClick={() => preparerModification(chambre)}>Modifier</button>
           <button type="button" onClick={() => supprimer(chambre.id)}>Supprimer</button>
         </article>

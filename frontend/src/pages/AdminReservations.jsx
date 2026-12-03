@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { envoyer } from '../api.js'
+import { formatDate, formatPrix } from '../format.js'
 
 function AdminReservations({ utilisateur }) {
   const [reservations, setReservations] = useState([])
@@ -76,8 +77,8 @@ function AdminReservations({ utilisateur }) {
           )}
           <div className="reservation-texte">
             <p>Client : {reservation.client}</p>
-            <p>Du {reservation.date_arrivee} au {reservation.date_depart}</p>
-            <p>Total : {reservation.prix_total} €</p>
+            <p>Du {formatDate(reservation.date_arrivee)} au {formatDate(reservation.date_depart)}</p>
+            <p>Total : {formatPrix(reservation.prix_total)}</p>
             <p>Statut : {reservation.statut === 'confirmee' ? 'Confirmée' : 'Annulée'}</p>
             {reservation.statut === 'confirmee' && (
               <button type="button" onClick={() => annuler(reservation.id)}>Annuler cette réservation</button>
