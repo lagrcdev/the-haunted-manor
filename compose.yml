@@ -23,6 +23,7 @@ services:
       - db_data:/var/lib/mysql
       - ./database/creation_base.sql:/docker-entrypoint-initdb.d/01_creation_base.sql
       - ./database/donnees_chambres.sql:/docker-entrypoint-initdb.d/02_donnees_chambres.sql
+      - ./database/droits_utilisateur.sql:/docker-entrypoint-initdb.d/03_droits_utilisateur.sql
 
   phpmyadmin:
     image: phpmyadmin:5

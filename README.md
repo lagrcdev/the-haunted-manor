@@ -102,6 +102,7 @@ Les tests PHPUnit appellent l'API en marche : Docker doit donc être lancé (`do
 - Jeton CSRF exigé pour toute requête qui modifie des données.
 - Connexion limitée : après 5 échecs pour une même adresse e-mail, nouvelles tentatives refusées pendant 15 minutes.
 - Sessions avec cookie HttpOnly, rôles client et administrateur vérifiés côté serveur.
+- Base MySQL : le compte du site (`site_user`) peut seulement lire, ajouter, modifier et supprimer des lignes (`database/droits_utilisateur.sql`).
 - Photos envoyées : type réel vérifié, JPG et PNG uniquement, 2 Mo maximum, nom choisi par le serveur, aucun script exécutable dans le dossier des photos.
 - Erreurs : le détail reste dans le journal du serveur, le visiteur ne voit qu'un message général.
 
